@@ -1,26 +1,12 @@
-function romanToInt(s) {
-  const values = {
-    I: 1,
-    V: 5,
-    X: 10,
-    L: 50,
-    C: 100,
-    D: 500,
-    M: 1000,
-  };
+var removeElement = function(nums, val) {
+    let k = 0;
 
-  let total = 0;
-
-  for (let i = 0; i < s.length; i++) {
-    const current = values[s[i]];
-    const next = values[s[i + 1]];
-
-    if (next > current) {
-      total -= current;
-    } else {
-      total += current;
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] !== val) {
+            nums[k] = nums[i];
+            k++;
+        }
     }
-  }
 
-  return total;
-}
+    return k;
+};
