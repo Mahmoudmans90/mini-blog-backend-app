@@ -1,0 +1,412 @@
+{
+  "info": {
+    "_postman_id": "597f6216-c26b-496a-baf1-190d39f24b3b",
+    "name": "MiniBlogApp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44884462",
+    "_collection_link": "https://go.postman.co/collection/44884462-597f6216-c26b-496a-baf1-190d39f24b3b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "useriApis",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"mahmoud\",\r\n    \"email\":\"mahmoud123@gmail.com\",\r\n    \"password\" : \"12345678\",\r\n    \"role\":\"user\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/users/signup",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateOrCreateUser",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"mahmoud\",\r\n    \"email\":\"mahmoud13@gmail.com\",\r\n    \"password\" : \"12345678\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/users/:id",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "find by email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/users/findByEmail?email=mahmoud123@gmail.com",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "users",
+                "findByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "mahmoud123@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get user by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/users/:id",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "postsApis",
+      "item": [
+        {
+          "name": "create new post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " { \"title\":\"new post\", \"content\":\"post content\", \"userId\":1 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/posts",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete post by id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/posts/delete/:id",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "posts",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get posts details",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " { \"title\":\"new post\", \"content\":\"post content\", \"userId\":1 }"
+            },
+            "url": {
+              "raw": "{{localhost}}/posts/details",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "posts",
+                "details"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get post comments count",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " { \"title\":\"new post\", \"content\":\"post content\", \"userId\":1 }"
+            },
+            "url": {
+              "raw": "{{localhost}}/posts/comment-count",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "posts",
+                "comment-count"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CommentsApis",
+      "item": [
+        {
+          "name": "get all comments",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " { \"title\":\"new post\", \"content\":\"post content\", \"userId\":1 }"
+            },
+            "url": {
+              "raw": "{{localhost}}/comments",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create multi comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\r\n\"comments\":[\r\n    {\r\n        \"postId\":\"3\",\r\n        \"content\":\"comment 1 for post 3 and user 1 content\",\r\n        \"userId\":1\r\n    },\r\n    {\r\n        \"postId\":\"2\",\r\n        \"content\":\"comment 1 for post 2 and user 2 content\",\r\n        \"userId\":2\r\n    }\r\n]\r\n }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/comments",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update comment",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\r\n\"content\":\"comment after Update content\",\r\n \"userId\":1\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/comments/:commentId",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "comments",
+                ":commentId"
+              ],
+              "variable": [
+                {
+                  "key": "commentId",
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "find or create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"postId\":3,\r\n        \"content\":\"find or create\",\r\n        \"userId\":1\r\n    }\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/comments/find-or-create",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "comments",
+                "find-or-create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search in comments",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "latest comment for one post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/comments/newst/:postId",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "comments",
+                "newst",
+                ":postId"
+              ],
+              "variable": [
+                {
+                  "key": "postId",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get comment details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/comments/details/:id",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "comments",
+                "details",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
